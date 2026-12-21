@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 509ddf89a3d564ab18e373b5f8c7b0b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowStep.Levels.LevelData
+  worldIndex: 2
+  worldName: Garden
+  levelNumber: 29
+  levelTitle: Garden 9
+  isMiniBoss: 0
+  lampStartPosition: {x: 2.2, y: 4}
+  hasSecondLamp: 0
+  secondLampStartPosition: {x: 2.8, y: 3.2}
+  playerStartPosition: {x: 3.1146374, y: -2.1547372}
+  goalPosition: {x: -3.4272711, y: 0.6341348}
+  hintLampPosition: {x: -2.91, y: 5.5499997}
+  secondHintLampPosition: {x: 2.8, y: 3.2}
+  fallRespawnY: -9.2
+  threeStarMaxMoves: 2
+  twoStarMaxMoves: 5
+  threeStarMaxTime: 32
+  twoStarMaxTime: 57
+  blocks:
+  - label: StartLedge
+    shape: 0
+    position: {x: 3.1146374, y: -2.9347372}
+    size: {x: 2, y: 0.6}
+    rotationZ: 0
+    castsShadow: 0
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: GoalLedge
+    shape: 0
+    position: {x: -3.1772711, y: 0.33413482}
+    size: {x: 2, y: 0.6}
+    rotationZ: 0
+    castsShadow: 0
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: BlockA
+    shape: 0
+    position: {x: 0.74139, y: -1.688358}
+    size: {x: 1.1002301, y: 2.0000725}
+    rotationZ: 0
+    castsShadow: 1
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: BlockB
+    shape: 0
+    position: {x: -0.66999656, y: -0.9892944}
+    size: {x: 0.86807793, y: 2.2539332}
+    rotationZ: 0
+    castsShadow: 1
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  hazards: []
+  isGenerated: 1
+  seed: -334469655
+  minLampMoves: 1
+  requiredJumps: 2
+  solutionAreaFraction: 0.15920398
+  difficultyScore: 45.557014

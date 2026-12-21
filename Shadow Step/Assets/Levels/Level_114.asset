@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 509ddf89a3d564ab18e373b5f8c7b0b2, type: 3}
+  m_Name: Level_114
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowStep.Levels.LevelData
+  worldIndex: 6
+  worldName: Mirror
+  levelNumber: 114
+  levelTitle: Mirror 14
+  isMiniBoss: 0
+  lampStartPosition: {x: -2.2, y: 4}
+  hasSecondLamp: 1
+  secondLampStartPosition: {x: 2.8, y: 4.8}
+  playerStartPosition: {x: -2.9078412, y: -2.497707}
+  goalPosition: {x: 3.2852604, y: 0.9348214}
+  hintLampPosition: {x: -2.2, y: 4}
+  secondHintLampPosition: {x: 2.2899997, y: 5.5499997}
+  fallRespawnY: -9.2
+  threeStarMaxMoves: 2
+  twoStarMaxMoves: 5
+  threeStarMaxTime: 43
+  twoStarMaxTime: 68
+  blocks:
+  - label: StartLedge
+    shape: 0
+    position: {x: -2.9078412, y: -3.2777069}
+    size: {x: 2, y: 0.6}
+    rotationZ: 0
+    castsShadow: 0
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: GoalLedge
+    shape: 0
+    position: {x: 3.0352604, y: 0.6348214}
+    size: {x: 2, y: 0.6}
+    rotationZ: 0
+    castsShadow: 0
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: MirrorL
+    shape: 0
+    position: {x: -0.9111488, y: -1.5963886}
+    size: {x: 1.028745, y: 2.4314704}
+    rotationZ: 0
+    castsShadow: 1
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: MirrorR
+    shape: 0
+    position: {x: 0.7342631, y: -0.868348}
+    size: {x: 1.2245901, y: 2.464399}
+    rotationZ: 0
+    castsShadow: 1
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  hazards: []
+  isGenerated: 1
+  seed: 359978808
+  minLampMoves: 1
+  requiredJumps: 3
+  solutionAreaFraction: 0.027295286
+  difficultyScore: 77.406075

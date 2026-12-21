@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 509ddf89a3d564ab18e373b5f8c7b0b2, type: 3}
+  m_Name: Level_175
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowStep.Levels.LevelData
+  worldIndex: 9
+  worldName: Dusk
+  levelNumber: 175
+  levelTitle: Dusk 15
+  isMiniBoss: 0
+  lampStartPosition: {x: -2.2, y: 4}
+  hasSecondLamp: 1
+  secondLampStartPosition: {x: -2.8, y: 5.2}
+  playerStartPosition: {x: -3.0295925, y: -2.4930675}
+  goalPosition: {x: 3.32209, y: 0.42960197}
+  hintLampPosition: {x: 2.8099997, y: 3.9899998}
+  secondHintLampPosition: {x: -2.8, y: 5.2}
+  fallRespawnY: -9.2
+  threeStarMaxMoves: 2
+  twoStarMaxMoves: 5
+  threeStarMaxTime: 43
+  twoStarMaxTime: 68
+  blocks:
+  - label: StartLedge
+    shape: 0
+    position: {x: -3.0295925, y: -3.2730675}
+    size: {x: 1.95, y: 0.6}
+    rotationZ: 0
+    castsShadow: 0
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: GoalLedge
+    shape: 0
+    position: {x: 3.07209, y: 0.12960196}
+    size: {x: 1.95, y: 0.6}
+    rotationZ: 0
+    castsShadow: 0
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: DuskMover
+    shape: 0
+    position: {x: -0.78194076, y: -1.7255306}
+    size: {x: 0.9549136, y: 2.3649735}
+    rotationZ: 0
+    castsShadow: 1
+    isMoving: 1
+    moveOffset: {x: 1.2113633, y: -0.19927141}
+    moveSpeed: 1.1769654
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: DuskGear
+    shape: 0
+    position: {x: 1.0306178, y: -1.0443282}
+    size: {x: 0.88373023, y: 2.4063797}
+    rotationZ: 0
+    castsShadow: 1
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 1
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 34.96286
+    rotateSpeedRad: 0.92005974
+    rotatePhaseOffset: 0
+  hazards: []
+  isGenerated: 1
+  seed: 2137967310
+  minLampMoves: 1
+  requiredJumps: 2
+  solutionAreaFraction: 0.12886597
+  difficultyScore: 77.57696

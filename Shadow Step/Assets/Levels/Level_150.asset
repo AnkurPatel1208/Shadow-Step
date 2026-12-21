@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 509ddf89a3d564ab18e373b5f8c7b0b2, type: 3}
+  m_Name: Level_150
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowStep.Levels.LevelData
+  worldIndex: 8
+  worldName: Drift
+  levelNumber: 150
+  levelTitle: Drift 10
+  isMiniBoss: 0
+  lampStartPosition: {x: -2.2, y: 4}
+  hasSecondLamp: 0
+  secondLampStartPosition: {x: 2.8, y: 3.2}
+  playerStartPosition: {x: -3.0672178, y: -2.209676}
+  goalPosition: {x: 3.3799365, y: 0.91175705}
+  hintLampPosition: {x: -2.91, y: -1.73}
+  secondHintLampPosition: {x: 2.8, y: 3.2}
+  fallRespawnY: -9.2
+  threeStarMaxMoves: 2
+  twoStarMaxMoves: 5
+  threeStarMaxTime: 37
+  twoStarMaxTime: 62
+  blocks:
+  - label: StartLedge
+    shape: 0
+    position: {x: -3.0672178, y: -2.989676}
+    size: {x: 2, y: 0.6}
+    rotationZ: 0
+    castsShadow: 0
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: GoalLedge
+    shape: 0
+    position: {x: 3.1299365, y: 0.61175704}
+    size: {x: 2, y: 0.6}
+    rotationZ: 0
+    castsShadow: 0
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: DriftA
+    shape: 0
+    position: {x: -0.7318959, y: -1.9696561}
+    size: {x: 0.91810817, y: 1.8547707}
+    rotationZ: 0
+    castsShadow: 1
+    isMoving: 1
+    moveOffset: {x: 1.5842075, y: 0}
+    moveSpeed: 0.93354523
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  hazards: []
+  isGenerated: 1
+  seed: -494537156
+  minLampMoves: 1
+  requiredJumps: 1
+  solutionAreaFraction: 0.036674816
+  difficultyScore: 58.583904

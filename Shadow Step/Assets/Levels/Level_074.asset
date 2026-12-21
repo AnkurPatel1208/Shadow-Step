@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 509ddf89a3d564ab18e373b5f8c7b0b2, type: 3}
+  m_Name: Level_074
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowStep.Levels.LevelData
+  worldIndex: 4
+  worldName: Tower
+  levelNumber: 74
+  levelTitle: Tower 14
+  isMiniBoss: 0
+  lampStartPosition: {x: -2.2, y: 4}
+  hasSecondLamp: 0
+  secondLampStartPosition: {x: 2.8, y: 3.2}
+  playerStartPosition: {x: -3.2385185, y: -2.8001559}
+  goalPosition: {x: 3.3256817, y: 1.3906014}
+  hintLampPosition: {x: 2.2899997, y: 6.5899997}
+  secondHintLampPosition: {x: 2.8, y: 3.2}
+  fallRespawnY: -9.2
+  threeStarMaxMoves: 2
+  twoStarMaxMoves: 5
+  threeStarMaxTime: 41
+  twoStarMaxTime: 66
+  blocks:
+  - label: StartLedge
+    shape: 0
+    position: {x: -3.2385185, y: -3.5801558}
+    size: {x: 2, y: 0.6}
+    rotationZ: 0
+    castsShadow: 0
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: GoalLedge
+    shape: 0
+    position: {x: 3.0756817, y: 1.0906014}
+    size: {x: 2, y: 0.6}
+    rotationZ: 0
+    castsShadow: 0
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: TowerA
+    shape: 0
+    position: {x: -1.103569, y: -1.5262225}
+    size: {x: 0.74496347, y: 3.1667228}
+    rotationZ: 0
+    castsShadow: 1
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: TowerB
+    shape: 0
+    position: {x: 0.9227717, y: -0.31678867}
+    size: {x: 1.0895456, y: 2.2166178}
+    rotationZ: 0
+    castsShadow: 1
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  hazards: []
+  isGenerated: 1
+  seed: -2033381031
+  minLampMoves: 1
+  requiredJumps: 4
+  solutionAreaFraction: 0.0275
+  difficultyScore: 72.33468

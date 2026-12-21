@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 509ddf89a3d564ab18e373b5f8c7b0b2, type: 3}
+  m_Name: Level_190
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowStep.Levels.LevelData
+  worldIndex: 10
+  worldName: Midnight
+  levelNumber: 190
+  levelTitle: Midnight 10
+  isMiniBoss: 0
+  lampStartPosition: {x: -2.2, y: 4}
+  hasSecondLamp: 1
+  secondLampStartPosition: {x: 2.8, y: 4.8}
+  playerStartPosition: {x: -3.0652282, y: -2.8885658}
+  goalPosition: {x: 3.262933, y: 0.6395548}
+  hintLampPosition: {x: -2.2, y: 4}
+  secondHintLampPosition: {x: 2.2899997, y: 5.5499997}
+  fallRespawnY: -9.2
+  threeStarMaxMoves: 2
+  twoStarMaxMoves: 5
+  threeStarMaxTime: 49
+  twoStarMaxTime: 74
+  blocks:
+  - label: StartLedge
+    shape: 0
+    position: {x: -3.0652282, y: -3.6685658}
+    size: {x: 2, y: 0.6}
+    rotationZ: 0
+    castsShadow: 0
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: GoalLedge
+    shape: 0
+    position: {x: 3.012933, y: 0.3395548}
+    size: {x: 2, y: 0.6}
+    rotationZ: 0
+    castsShadow: 0
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: NightWall
+    shape: 0
+    position: {x: -0.89103425, y: -1.7586823}
+    size: {x: 1.1859524, y: 2.581776}
+    rotationZ: 0
+    castsShadow: 1
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: NightPrism
+    shape: 0
+    position: {x: 0.8903777, y: -0.6136426}
+    size: {x: 1.1524997, y: 1.8914514}
+    rotationZ: 0
+    castsShadow: 1
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  hazards:
+  - label: Spikes_Goal
+    position: {x: 2.4243581, y: 0.7895548}
+    size: {x: 0.72, y: 0.32}
+    rotationZ: 0
+  isGenerated: 1
+  seed: -1746627187
+  minLampMoves: 1
+  requiredJumps: 4
+  solutionAreaFraction: 0.020512821
+  difficultyScore: 93.13544

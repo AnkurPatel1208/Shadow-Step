@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 509ddf89a3d564ab18e373b5f8c7b0b2, type: 3}
+  m_Name: Level_086
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowStep.Levels.LevelData
+  worldIndex: 5
+  worldName: Bridge
+  levelNumber: 86
+  levelTitle: Bridge 6
+  isMiniBoss: 0
+  lampStartPosition: {x: 0, y: -4.8}
+  hasSecondLamp: 0
+  secondLampStartPosition: {x: 2.8, y: 3.2}
+  playerStartPosition: {x: 3.35, y: -2.1440217}
+  goalPosition: {x: -3.6, y: -0.3568396}
+  hintLampPosition: {x: 2.8099997, y: 6.0699997}
+  secondHintLampPosition: {x: 2.8, y: 3.2}
+  fallRespawnY: -9.2
+  threeStarMaxMoves: 2
+  twoStarMaxMoves: 5
+  threeStarMaxTime: 30
+  twoStarMaxTime: 55
+  blocks:
+  - label: StartLedge
+    shape: 0
+    position: {x: 3.35, y: -2.9240217}
+    size: {x: 1.75, y: 0.6}
+    rotationZ: 0
+    castsShadow: 0
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: GoalLedge
+    shape: 0
+    position: {x: -3.35, y: -0.6568396}
+    size: {x: 1.75, y: 0.6}
+    rotationZ: 0
+    castsShadow: 0
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: SpanA
+    shape: 0
+    position: {x: 1.2849491, y: -2.1093917}
+    size: {x: 0.939291, y: 2.0944698}
+    rotationZ: 0
+    castsShadow: 1
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: SpanB
+    shape: 0
+    position: {x: -1.2564086, y: -1.6008623}
+    size: {x: 0.88130593, y: 1.9851705}
+    rotationZ: 0
+    castsShadow: 1
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: SpanMid
+    shape: 1
+    position: {x: 0, y: -1.6229974}
+    size: {x: 1.2783109, y: 1.4390281}
+    rotationZ: 0
+    castsShadow: 1
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  hazards: []
+  isGenerated: 1
+  seed: 198036637
+  minLampMoves: 1
+  requiredJumps: 1
+  solutionAreaFraction: 0.5513784
+  difficultyScore: 38.688107

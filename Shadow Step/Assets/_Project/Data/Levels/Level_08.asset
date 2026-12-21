@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 509ddf89a3d564ab18e373b5f8c7b0b2, type: 3}
+  m_Name: Level_08
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowStep.Levels.LevelData
+  worldIndex: 2
+  levelNumber: 8
+  levelTitle: High Shelf
+  lampStartPosition: {x: 0.6, y: 4}
+  playerStartPosition: {x: -3.1, y: -3.04}
+  goalPosition: {x: 3, y: 1.9}
+  hintLampPosition: {x: -3, y: -4.68}
+  fallRespawnY: -9.2
+  threeStarMaxMoves: 3
+  twoStarMaxMoves: 6
+  threeStarMaxTime: 30
+  twoStarMaxTime: 60
+  blocks:
+  - label: StartLedge
+    shape: 0
+    position: {x: -3.1, y: -3.8}
+    size: {x: 2.2, y: 0.6}
+    rotationZ: 0
+    castsShadow: 0
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+  - label: BlockA
+    shape: 0
+    position: {x: -1.1, y: -2.2}
+    size: {x: 1.4, y: 0.55}
+    rotationZ: 0
+    castsShadow: 1
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+  - label: BlockB
+    shape: 0
+    position: {x: 1, y: -0.3}
+    size: {x: 1.4, y: 0.55}
+    rotationZ: 0
+    castsShadow: 1
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+  - label: GoalLedge
+    shape: 0
+    position: {x: 3, y: 1.6}
+    size: {x: 2.2, y: 0.6}
+    rotationZ: 0
+    castsShadow: 0
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0

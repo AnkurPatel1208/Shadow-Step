@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 509ddf89a3d564ab18e373b5f8c7b0b2, type: 3}
+  m_Name: Level_126
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowStep.Levels.LevelData
+  worldIndex: 7
+  worldName: Gears
+  levelNumber: 126
+  levelTitle: Gears 6
+  isMiniBoss: 0
+  lampStartPosition: {x: -0.8, y: 3.6}
+  hasSecondLamp: 0
+  secondLampStartPosition: {x: 1.4, y: 4.6}
+  playerStartPosition: {x: 3.1, y: -2.22}
+  goalPosition: {x: -3.1, y: -1.9000001}
+  hintLampPosition: {x: -2.91, y: 4.5099998}
+  secondHintLampPosition: {x: 1.4, y: 4.6}
+  fallRespawnY: -9.2
+  threeStarMaxMoves: 2
+  twoStarMaxMoves: 5
+  threeStarMaxTime: 34
+  twoStarMaxTime: 59
+  blocks:
+  - label: StartLedge
+    shape: 0
+    position: {x: 3.1, y: -3}
+    size: {x: 2.2, y: 0.6}
+    rotationZ: 0
+    castsShadow: 0
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: GoalLedge
+    shape: 0
+    position: {x: -3.1, y: -2.2}
+    size: {x: 2.2, y: 0.6}
+    rotationZ: 0
+    castsShadow: 0
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 0
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 0
+    rotateSpeedRad: 1.2
+    rotatePhaseOffset: 0
+  - label: WallBlock
+    shape: 0
+    position: {x: 0, y: -1.8}
+    size: {x: 0.72, y: 3.2}
+    rotationZ: 0
+    castsShadow: 1
+    isMoving: 0
+    moveOffset: {x: 0, y: 0}
+    moveSpeed: 1
+    movePhaseOffset: 0
+    isRotating: 1
+    rotateSpeedDeg: 35
+    rotateAmplitudeDeg: 20
+    rotateSpeedRad: 1
+    rotatePhaseOffset: 0
+  hazards: []
+  isGenerated: 1
+  seed: -533121333
+  minLampMoves: 1
+  requiredJumps: 2
+  solutionAreaFraction: 0.14460784
+  difficultyScore: 50.47578

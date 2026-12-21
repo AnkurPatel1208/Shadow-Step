@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
+  serializedVersion: 3
   tags: []
   layers:
   - Default
@@ -11,11 +11,11 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Player
+  - Block
+  - Shadow
+  - Lamp
+  - Goal
   - 
   - 
   - 
@@ -38,6 +38,27 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Background
+    uniqueID: 1
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Shadow
+    uniqueID: 2
+    locked: 0
+  - name: Blocks
+    uniqueID: 3
+    locked: 0
+  - name: Goal
+    uniqueID: 4
+    locked: 0
+  - name: Player
+    uniqueID: 5
+    locked: 0
+  - name: Lamp
+    uniqueID: 6
+    locked: 0
+  m_RenderingLayers:
+  - Default
+  m_MigratedRenderPipelines: []

@@ -1,5 +1,7 @@
 {
   "dependencies": {
+    "com.acharad.richhaptic": "https://github.com/Acharad/RichHaptic.git?path=src/RichHaptic/Assets/RichHaptic",
+    "com.coplaydev.unity-mcp": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main",
     "com.unity.2d.animation": "14.0.4",
     "com.unity.2d.aseprite": "4.0.2",
     "com.unity.2d.psdimporter": "13.0.3",
@@ -9,6 +11,7 @@
     "com.unity.2d.tilemap.extras": "7.0.1",
     "com.unity.2d.tooling": "2.0.2",
     "com.unity.collab-proxy": "2.12.4",
+    "com.unity.external-dependency-manager": "2.1.1",
     "com.unity.ide.rider": "3.0.40",
     "com.unity.ide.visualstudio": "2.0.27",
     "com.unity.inputsystem": "1.19.0",
