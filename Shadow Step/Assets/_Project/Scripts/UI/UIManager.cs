@@ -79,6 +79,8 @@ namespace ShadowStep.UI
         [SerializeField] private TMP_Text settingsHapticsLabel;
         [SerializeField] private Button settingsResetButton;
         [SerializeField] private TMP_Text settingsResetLabel;
+        [SerializeField] private Button settingsPrivacyButton;
+        [SerializeField] private string privacyPolicyUrl = "https://ankurpatel1208.github.io/shadow-step-privacy/";
 
         [Header("In-Game HUD")]
         [SerializeField] private Button hudPauseButton;
@@ -248,6 +250,7 @@ namespace ShadowStep.UI
             if (settingsMusicButton != null) settingsMusicButton.onClick.AddListener(OnMusicToggleClicked);
             if (settingsHapticsButton != null) settingsHapticsButton.onClick.AddListener(OnHapticsToggleClicked);
             if (settingsResetButton != null) settingsResetButton.onClick.AddListener(OnResetProgressClicked);
+            if (settingsPrivacyButton != null) settingsPrivacyButton.onClick.AddListener(OnPrivacyPolicyClicked);
 
             if (hudPauseButton != null) hudPauseButton.onClick.AddListener(OnPauseClicked);
             if (hudHintButton != null) hudHintButton.onClick.AddListener(OnHintClicked);
@@ -376,6 +379,14 @@ namespace ShadowStep.UI
                 bool next = !SaveSystem.IsHapticsEnabled();
                 SaveSystem.SetHapticsEnabled(next);
                 UpdateHapticsVisuals(next);
+            }
+        }
+
+        private void OnPrivacyPolicyClicked()
+        {
+            if (!string.IsNullOrEmpty(privacyPolicyUrl))
+            {
+                Application.OpenURL(privacyPolicyUrl);
             }
         }
 
