@@ -11173,9 +11173,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a17f3b6ca33646669f9f447033cb7e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadowStep.Monetization.MonetizationManager
-  androidRewardedAdUnitId: ca-app-pub-3940256099942544/5224354917
+  androidRewardedAdUnitId: ca-app-pub-4900078706309172/1831329987
   iosRewardedAdUnitId: ca-app-pub-3940256099942544/1712485313
-  androidInterstitialAdUnitId: ca-app-pub-3940256099942544/1033173712
+  androidInterstitialAdUnitId: ca-app-pub-4900078706309172/2018518892
   iosInterstitialAdUnitId: ca-app-pub-3940256099942544/4411468910
   winsPerInterstitial: 4
   simulateRewardInEditorIfUnavailable: 1
