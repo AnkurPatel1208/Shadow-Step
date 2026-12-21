@@ -73,6 +73,8 @@ namespace ShadowStep.UI
         [SerializeField] private Button settingsSoundButton;
         [SerializeField] private Image settingsSoundIcon;
         [SerializeField] private TMP_Text settingsSoundLabel;
+        [SerializeField] private Button settingsMusicButton;
+        [SerializeField] private TMP_Text settingsMusicLabel;
         [SerializeField] private Button settingsHapticsButton;
         [SerializeField] private TMP_Text settingsHapticsLabel;
         [SerializeField] private Button settingsResetButton;
@@ -156,6 +158,7 @@ namespace ShadowStep.UI
             if (audioManager != null)
             {
                 audioManager.SoundToggled += HandleSoundToggled;
+                audioManager.MusicToggled += HandleMusicToggled;
             }
 
             if (HapticManager.Instance != null)
@@ -188,6 +191,7 @@ namespace ShadowStep.UI
             if (audioManager != null)
             {
                 audioManager.SoundToggled -= HandleSoundToggled;
+                audioManager.MusicToggled -= HandleMusicToggled;
             }
 
             if (HapticManager.Instance != null)
@@ -208,6 +212,7 @@ namespace ShadowStep.UI
         private void Start()
         {
             UpdateSoundVisuals(audioManager != null ? audioManager.SoundEnabled : SaveSystem.IsSoundEnabled());
+            UpdateMusicVisuals(audioManager != null ? audioManager.MusicEnabled : SaveSystem.IsMusicEnabled());
             UpdateHapticsVisuals(HapticManager.Instance != null ? HapticManager.Instance.HapticsEnabled : SaveSystem.IsHapticsEnabled());
             SetFadeAlpha(0f);
 
@@ -240,6 +245,7 @@ namespace ShadowStep.UI
 
             if (settingsCloseButton != null) settingsCloseButton.onClick.AddListener(OnSettingsCloseClicked);
             if (settingsSoundButton != null) settingsSoundButton.onClick.AddListener(OnSoundToggleClicked);
+            if (settingsMusicButton != null) settingsMusicButton.onClick.AddListener(OnMusicToggleClicked);
             if (settingsHapticsButton != null) settingsHapticsButton.onClick.AddListener(OnHapticsToggleClicked);
             if (settingsResetButton != null) settingsResetButton.onClick.AddListener(OnResetProgressClicked);
 
@@ -336,11 +342,26 @@ namespace ShadowStep.UI
         {
             _resetConfirmPending = false;
             if (settingsResetLabel != null) settingsResetLabel.text = "Reset Progress";
+            UpdateMusicVisuals(audioManager != null ? audioManager.MusicEnabled : SaveSystem.IsMusicEnabled());
             UpdateHapticsVisuals(HapticManager.Instance != null ? HapticManager.Instance.HapticsEnabled : SaveSystem.IsHapticsEnabled());
             if (settingsPanel != null)
             {
                 settingsPanel.SetActive(true);
                 PopModalCard(settingsPanel.transform.Find("SafeArea/Card") as RectTransform);
+            }
+        }
+
+        private void OnMusicToggleClicked()
+        {
+            if (audioManager != null)
+            {
+                audioManager.ToggleMusic();
+            }
+            else
+            {
+                bool next = !SaveSystem.IsMusicEnabled();
+                SaveSystem.SetMusicEnabled(next);
+                UpdateMusicVisuals(next);
             }
         }
 
@@ -508,6 +529,19 @@ namespace ShadowStep.UI
         private void HandleSoundToggled(bool enabled)
         {
             UpdateSoundVisuals(enabled);
+        }
+
+        private void HandleMusicToggled(bool enabled)
+        {
+            UpdateMusicVisuals(enabled);
+        }
+
+        private void UpdateMusicVisuals(bool enabled)
+        {
+            if (settingsMusicLabel != null)
+            {
+                settingsMusicLabel.text = enabled ? "Music: ON" : "Music: OFF";
+            }
         }
 
         private void HandleHapticsToggled(bool enabled)

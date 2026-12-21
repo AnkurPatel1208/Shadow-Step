@@ -252,6 +252,7 @@ namespace ShadowStep.Core
             if (_hookedSecondLamp != null) _hookedSecondLamp.SetDraggable(interactive);
             if (_hookedPlayer != null) _hookedPlayer.SetControlEnabled(interactive);
 
+            audioManager?.SetMusicDucked(newState == GameState.Paused);
             StateChanged?.Invoke(newState);
         }
 

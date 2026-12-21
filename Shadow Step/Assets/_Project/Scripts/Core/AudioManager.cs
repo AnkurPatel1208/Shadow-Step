@@ -1,21 +1,29 @@
 using System;
+using DG.Tweening;
 using UnityEngine;
 
 namespace ShadowStep.Core
 {
     /// <summary>
-    /// Calm, quiet audio manager with optional AudioClip slots and clean procedural
-    /// fallback tones so SFX work out of the box before final audio assets are added.
+    /// Calm, quiet audio manager handling both looping background music (with smooth DOTween
+    /// fades & pause ducking) and SFX (with optional AudioClip overrides + procedural fallbacks).
     /// </summary>
     [DisallowMultipleComponent]
     public class AudioManager : MonoBehaviour
     {
         public static AudioManager Instance { get; private set; }
 
-        [Header("Volume")]
+        [Header("Background Music")]
+        [Tooltip("Looping background music track (assign any .wav/.ogg/.mp3 to swap anytime).")]
+        [SerializeField] private AudioClip musicClip;
+        [SerializeField, Range(0f, 1f)] private float musicVolume = 0.24f;
+        [SerializeField, Range(0f, 1f)] private float pauseDuckMultiplier = 0.42f;
+        [SerializeField, Min(0.05f)] private float musicFadeDuration = 0.45f;
+
+        [Header("SFX Volume")]
         [SerializeField, Range(0f, 1f)] private float sfxVolume = 0.3f;
 
-        [Header("Optional AudioClip Overrides")]
+        [Header("Optional SFX AudioClip Overrides")]
         [SerializeField] private AudioClip buttonClip;
         [SerializeField] private AudioClip jumpClip;
         [SerializeField] private AudioClip landClip;
@@ -25,11 +33,16 @@ namespace ShadowStep.Core
         [SerializeField] private AudioClip starClip;
 
         public bool SoundEnabled { get; private set; } = true;
+        public bool MusicEnabled { get; private set; } = true;
         public event Action<bool> SoundToggled;
+        public event Action<bool> MusicToggled;
 
-        private AudioSource _source;
+        private AudioSource _sfxSource;
+        private AudioSource _musicSource;
+        private bool _isDucked;
+        private Tween _musicFadeTween;
 
-        // Generated calm procedural clips (used when override slots are empty)
+        // Generated calm procedural SFX clips (used when override slots are empty)
         private AudioClip _procButton;
         private AudioClip _procJump;
         private AudioClip _procLand;
@@ -47,25 +60,138 @@ namespace ShadowStep.Core
             }
 
             Instance = this;
-            _source = GetComponent<AudioSource>();
-            if (_source == null)
+
+            _sfxSource = GetComponent<AudioSource>();
+            if (_sfxSource == null)
             {
-                _source = gameObject.AddComponent<AudioSource>();
+                _sfxSource = gameObject.AddComponent<AudioSource>();
             }
-            _source.playOnAwake = false;
-            _source.spatialBlend = 0f;
+            _sfxSource.playOnAwake = false;
+            _sfxSource.loop = false;
+            _sfxSource.spatialBlend = 0f;
+
+            _musicSource = gameObject.AddComponent<AudioSource>();
+            _musicSource.playOnAwake = false;
+            _musicSource.loop = true;
+            _musicSource.spatialBlend = 0f;
+            _musicSource.ignoreListenerPause = false;
+            _musicSource.volume = 0f;
 
             SoundEnabled = SaveSystem.IsSoundEnabled();
+            MusicEnabled = SaveSystem.IsMusicEnabled();
             BuildFallbackClips();
+        }
+
+        private void Start()
+        {
+            if (musicClip != null && MusicEnabled)
+            {
+                StartMusic(musicClip);
+            }
         }
 
         private void OnDestroy()
         {
+            _musicFadeTween?.Kill();
             if (Instance == this)
             {
                 Instance = null;
             }
         }
+
+        // ---------- Music Control ----------
+
+        public void ToggleMusic()
+        {
+            SetMusicEnabled(!MusicEnabled);
+        }
+
+        public void SetMusicEnabled(bool enabled)
+        {
+            MusicEnabled = enabled;
+            SaveSystem.SetMusicEnabled(enabled);
+            MusicToggled?.Invoke(enabled);
+
+            if (enabled)
+            {
+                if (musicClip != null)
+                {
+                    if (!_musicSource.isPlaying)
+                    {
+                        StartMusic(musicClip);
+                    }
+                    else
+                    {
+                        FadeMusicTo(TargetMusicVolume());
+                    }
+                }
+            }
+            else
+            {
+                FadeMusicTo(0f, stopWhenSilent: false);
+            }
+        }
+
+        public void SetMusicDucked(bool ducked)
+        {
+            if (_isDucked == ducked) return;
+            _isDucked = ducked;
+
+            if (MusicEnabled && _musicSource != null && _musicSource.isPlaying)
+            {
+                FadeMusicTo(TargetMusicVolume());
+            }
+        }
+
+        public void SetMusicClip(AudioClip clip)
+        {
+            musicClip = clip;
+            if (clip == null)
+            {
+                _musicFadeTween?.Kill();
+                _musicSource.Stop();
+                _musicSource.clip = null;
+                return;
+            }
+
+            if (MusicEnabled)
+            {
+                StartMusic(clip);
+            }
+        }
+
+        private void StartMusic(AudioClip clip)
+        {
+            if (_musicSource == null || clip == null) return;
+            _musicSource.clip = clip;
+            _musicSource.volume = 0f;
+            _musicSource.Play();
+            FadeMusicTo(TargetMusicVolume());
+        }
+
+        private float TargetMusicVolume()
+        {
+            if (!MusicEnabled) return 0f;
+            return _isDucked ? musicVolume * pauseDuckMultiplier : musicVolume;
+        }
+
+        private void FadeMusicTo(float targetVol, bool stopWhenSilent = false)
+        {
+            if (_musicSource == null) return;
+            _musicFadeTween?.Kill();
+            _musicFadeTween = _musicSource.DOFade(targetVol, musicFadeDuration)
+                .SetEase(Ease.InOutSine)
+                .SetUpdate(true)
+                .OnComplete(() =>
+                {
+                    if (stopWhenSilent && targetVol <= 0.001f && _musicSource != null)
+                    {
+                        _musicSource.Stop();
+                    }
+                });
+        }
+
+        // ---------- SFX Control ----------
 
         public void ToggleSound()
         {
@@ -94,13 +220,13 @@ namespace ShadowStep.Core
 
         private void PlayOneShot(AudioClip clip, float scale, float pitch)
         {
-            if (!SoundEnabled || clip == null || _source == null)
+            if (!SoundEnabled || clip == null || _sfxSource == null)
             {
                 return;
             }
 
-            _source.pitch = pitch;
-            _source.PlayOneShot(clip, sfxVolume * scale);
+            _sfxSource.pitch = pitch;
+            _sfxSource.PlayOneShot(clip, sfxVolume * scale);
         }
 
         private void BuildFallbackClips()
@@ -127,7 +253,6 @@ namespace ShadowStep.Core
                 float freq = Mathf.Lerp(startFreq, endFreq, t);
                 phase += (2f * Mathf.PI * freq) / sampleRate;
 
-                // Soft attack & exponential decay for a calm, non-harsh feel
                 float attack = Mathf.Clamp01(t / 0.08f);
                 float decay = Mathf.Pow(1f - t, 1.8f);
                 data[i] = Mathf.Sin(phase) * amplitude * attack * decay;

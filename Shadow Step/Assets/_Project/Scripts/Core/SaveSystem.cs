@@ -10,6 +10,7 @@ namespace ShadowStep.Core
     {
         private const string KeyUnlockedLevel = "ShadowStep_UnlockedLevel";
         private const string KeySoundEnabled = "ShadowStep_SoundEnabled";
+        private const string KeyMusicEnabled = "ShadowStep_MusicEnabled";
         private const string KeyHapticsEnabled = "ShadowStep_HapticsEnabled";
         private const string KeyCompletedSinceAd = "ShadowStep_CompletedSinceAd";
         private const string KeyDailyLastDate = "ShadowStep_DailyLastDate";
@@ -182,6 +183,17 @@ namespace ShadowStep.Core
             PlayerPrefs.Save();
         }
 
+        public static bool IsMusicEnabled()
+        {
+            return PlayerPrefs.GetInt(KeyMusicEnabled, 1) == 1;
+        }
+
+        public static void SetMusicEnabled(bool enabled)
+        {
+            PlayerPrefs.SetInt(KeyMusicEnabled, enabled ? 1 : 0);
+            PlayerPrefs.Save();
+        }
+
         public static bool IsHapticsEnabled()
         {
             return PlayerPrefs.GetInt(KeyHapticsEnabled, 1) == 1;
@@ -215,9 +227,11 @@ namespace ShadowStep.Core
         public static void ResetAllProgress()
         {
             bool sound = IsSoundEnabled();
+            bool music = IsMusicEnabled();
             bool haptics = IsHapticsEnabled();
             PlayerPrefs.DeleteAll();
             SetSoundEnabled(sound);
+            SetMusicEnabled(music);
             SetHapticsEnabled(haptics);
             PlayerPrefs.Save();
         }
