@@ -12,20 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f78192cec1344d83a177ac5e6139ab3, type: 3}
   m_Name: Settings
   m_EditorClassIdentifier: Assembly-CSharp::GameAnalyticsSDK.Setup.Settings
-  gameKey: []
-  secretKey: []
-  Build: []
-  SelectedPlatformOrganization: []
-  SelectedPlatformStudio: []
-  SelectedPlatformGame: []
-  SelectedPlatformGameID: 
-  SelectedOrganization: 
-  SelectedStudio: 
-  SelectedGame: 
+  gameKey:
+  - 5e0dcdb3a02ba4277c9a4a63faf1e25c
+  secretKey:
+  - e755d5a0fc59b172bd97df924a0a8bf85aa7ec3d
+  Build:
+  - 0.1
+  SelectedPlatformOrganization:
+  - 
+  SelectedPlatformStudio:
+  - 
+  SelectedPlatformGame:
+  - 
+  SelectedPlatformGameID: ffffffff
+  SelectedOrganization: 00000000
+  SelectedStudio: 00000000
+  SelectedGame: 00000000
   NewVersion: 
   Changes: 
-  StudioName: 
-  GameName: 
+  StudioName: Achyuta Labs
+  GameName: Shadow Step
   EmailGA: 
   InfoLogEditor: 1
   InfoLogBuild: 1
@@ -37,9 +43,9 @@ MonoBehaviour:
   ResourceItemTypes: []
   ResourceCurrencies: []
   LastCreatedGamePlatform: 0
-  Platforms: 
+  Platforms: 0b000000
   UsePlayerSettingsBuildNumber: 0
-  BuildNumberAutoDetect: 
+  BuildNumberAutoDetect: 01
   SubmitErrors: 1
   NativeErrorReporting: 0
   MaxErrorCount: 10
