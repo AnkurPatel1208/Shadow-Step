@@ -80,6 +80,8 @@ namespace ShadowStep.UI
         [SerializeField] private Button settingsResetButton;
         [SerializeField] private TMP_Text settingsResetLabel;
         [SerializeField] private Button settingsPrivacyButton;
+        [SerializeField] private Button settingsPrivacyChoicesButton;
+        [SerializeField] private GameObject settingsPrivacyDivider;
         [SerializeField] private string privacyPolicyUrl = "https://ankurpatel1208.github.io/shadow-step-privacy/";
 
         [Header("In-Game HUD")]
@@ -251,6 +253,7 @@ namespace ShadowStep.UI
             if (settingsHapticsButton != null) settingsHapticsButton.onClick.AddListener(OnHapticsToggleClicked);
             if (settingsResetButton != null) settingsResetButton.onClick.AddListener(OnResetProgressClicked);
             if (settingsPrivacyButton != null) settingsPrivacyButton.onClick.AddListener(OnPrivacyPolicyClicked);
+            if (settingsPrivacyChoicesButton != null) settingsPrivacyChoicesButton.onClick.AddListener(OnPrivacyChoicesClicked);
 
             if (hudPauseButton != null) hudPauseButton.onClick.AddListener(OnPauseClicked);
             if (hudHintButton != null) hudHintButton.onClick.AddListener(OnHintClicked);
@@ -347,6 +350,7 @@ namespace ShadowStep.UI
             if (settingsResetLabel != null) settingsResetLabel.text = "Reset Progress";
             UpdateMusicVisuals(audioManager != null ? audioManager.MusicEnabled : SaveSystem.IsMusicEnabled());
             UpdateHapticsVisuals(HapticManager.Instance != null ? HapticManager.Instance.HapticsEnabled : SaveSystem.IsHapticsEnabled());
+            UpdatePrivacyChoicesVisibility();
             if (settingsPanel != null)
             {
                 settingsPanel.SetActive(true);
@@ -387,6 +391,35 @@ namespace ShadowStep.UI
             if (!string.IsNullOrEmpty(privacyPolicyUrl))
             {
                 Application.OpenURL(privacyPolicyUrl);
+            }
+        }
+
+        private void OnPrivacyChoicesClicked()
+        {
+            MonetizationManager.Instance?.ShowPrivacyOptionsForm(_ => UpdatePrivacyChoicesVisibility());
+        }
+
+        private void UpdatePrivacyChoicesVisibility()
+        {
+            bool show = MonetizationManager.Instance != null && MonetizationManager.Instance.IsPrivacyOptionsRequired;
+
+            if (settingsPrivacyChoicesButton != null)
+            {
+                settingsPrivacyChoicesButton.gameObject.SetActive(show);
+            }
+
+            if (settingsPrivacyDivider != null)
+            {
+                settingsPrivacyDivider.SetActive(show);
+            }
+
+            if (settingsPrivacyButton != null)
+            {
+                var rt = settingsPrivacyButton.GetComponent<RectTransform>();
+                if (rt != null)
+                {
+                    rt.anchoredPosition = new Vector2(show ? -168f : 0f, rt.anchoredPosition.y);
+                }
             }
         }
 

@@ -28,6 +28,20 @@ namespace ShadowStep.Monetization
         [SerializeField] private LevelManager levelManager;
 
         public IAdsService AdsService { get; private set; }
+        public bool IsPrivacyOptionsRequired =>
+            AdsService is AdMobAdsService admob && admob.IsPrivacyOptionsRequired;
+
+        public void ShowPrivacyOptionsForm(Action<string> onClosed = null)
+        {
+            if (AdsService is AdMobAdsService admob)
+            {
+                admob.ShowPrivacyOptionsForm(onClosed);
+            }
+            else
+            {
+                onClosed?.Invoke(null);
+            }
+        }
 
         private void Awake()
         {

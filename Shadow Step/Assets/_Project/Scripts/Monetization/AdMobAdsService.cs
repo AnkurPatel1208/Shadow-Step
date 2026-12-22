@@ -2,6 +2,7 @@ using System;
 using GameAnalyticsSDK;
 using GoogleMobileAds.Api;
 using GoogleMobileAds.Common;
+using GoogleMobileAds.Ump.Api;
 using ShadowStep.Core;
 using UnityEngine;
 
@@ -28,10 +29,14 @@ namespace ShadowStep.Monetization
         private InterstitialAd _interstitialAd;
         private bool _isLoadingRewarded;
         private bool _isLoadingInterstitial;
+        private bool _consentFlowStarted;
+        private bool _adsSdkInitialized;
 
         public bool IsInitialized { get; private set; }
         public bool IsRewardedReady => _rewardedAd != null && _rewardedAd.CanShowAd();
         public bool IsInterstitialReady => _interstitialAd != null && _interstitialAd.CanShowAd();
+        public bool IsPrivacyOptionsRequired =>
+            ConsentInformation.PrivacyOptionsRequirementStatus == PrivacyOptionsRequirementStatus.Required;
 
         public AdMobAdsService(
             string androidRewardedId,
@@ -52,11 +57,86 @@ namespace ShadowStep.Monetization
 
         public void Initialize()
         {
-            if (IsInitialized) return;
+            if (_consentFlowStarted || IsInitialized) return;
+            _consentFlowStarted = true;
 
             try
             {
                 MobileAdsEventExecutor.Initialize();
+
+                // Fast-start ads if consent was already gathered in a previous session.
+                if (ConsentInformation.CanRequestAds())
+                {
+                    InitializeMobileAds();
+                }
+
+                // Request Google UMP consent info update (GDPR / EEA / UK compliance).
+                var consentParams = new ConsentRequestParameters();
+                ConsentInformation.Update(consentParams, updateError => MobileAdsEventExecutor.ExecuteInUpdate(() =>
+                {
+                    if (updateError != null)
+                    {
+                        Debug.LogWarning($"[AdMobAdsService] UMP consent update failed: {updateError.Message}");
+                        if (ConsentInformation.CanRequestAds())
+                        {
+                            InitializeMobileAds();
+                        }
+                        return;
+                    }
+
+                    ConsentForm.LoadAndShowConsentFormIfRequired(formError => MobileAdsEventExecutor.ExecuteInUpdate(() =>
+                    {
+                        if (formError != null)
+                        {
+                            Debug.LogWarning($"[AdMobAdsService] UMP consent form error: {formError.Message}");
+                        }
+
+                        if (ConsentInformation.CanRequestAds())
+                        {
+                            InitializeMobileAds();
+                        }
+                    }));
+                }));
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[AdMobAdsService] Failed during UMP/MobileAds init: {ex.Message}");
+            }
+        }
+
+        public void ShowPrivacyOptionsForm(Action<string> onClosed = null)
+        {
+            try
+            {
+                ConsentForm.ShowPrivacyOptionsForm(formError => MobileAdsEventExecutor.ExecuteInUpdate(() =>
+                {
+                    if (formError != null)
+                    {
+                        Debug.LogWarning($"[AdMobAdsService] Privacy options form error: {formError.Message}");
+                    }
+
+                    if (ConsentInformation.CanRequestAds())
+                    {
+                        InitializeMobileAds();
+                    }
+
+                    onClosed?.Invoke(formError?.Message);
+                }));
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[AdMobAdsService] Failed to show privacy options form: {ex.Message}");
+                onClosed?.Invoke(ex.Message);
+            }
+        }
+
+        private void InitializeMobileAds()
+        {
+            if (_adsSdkInitialized) return;
+            _adsSdkInitialized = true;
+
+            try
+            {
                 MobileAds.Initialize(_ =>
                 {
                     MobileAdsEventExecutor.ExecuteInUpdate(() =>
@@ -69,6 +149,7 @@ namespace ShadowStep.Monetization
             }
             catch (Exception ex)
             {
+                _adsSdkInitialized = false;
                 Debug.LogWarning($"[AdMobAdsService] Failed to initialize MobileAds: {ex.Message}");
             }
         }
